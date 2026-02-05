@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keroppi Valentine 🍀</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #d8f3dc, #95d5b2);
+      font-family: 'Poppins', 'Comic Sans MS', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 400px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #2d6a4f;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #40916c;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #adb5bd;
+      color: white;
+      position: relative;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #1b4332;
+      display: none;
+    }
+
+    /* Keroppi */
+    .keroppi {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px;
+      animation: bounce 2s infinite;
+      --jump-height: 70px;
+    }
+
+    .keroppi.excited {
+      animation: excitedJump 0.6s infinite;
+    }
+
+    .keroppi.jump {
+      animation: jumpOnce 0.8s ease-out;
+    }
+
+    .keroppi.flip {
+      animation: jumpFlip 0.9s ease-out;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-18px); }
+    }
+
+    @keyframes excitedJump {
+      0% { transform: translateX(-50%) translateY(0) scale(1); }
+      50% { transform: translateX(-50%) translateY(-45px) scale(1.05); }
+      100% { transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    @keyframes jumpOnce {
+      0% { transform: translateX(-50%) translateY(0); }
+      40% {
+        transform: translateX(-50%)
+          translateY(calc(var(--jump-height) * -1))
+          scale(1.08);
+      }
+      70% { transform: translateX(-50%) translateY(0) scale(0.96); }
+      100% { transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    /* FLIP */
+    @keyframes jumpFlip {
+      0% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+      40% {
+        transform: translateX(-50%)
+          translateY(calc(var(--jump-height) * -1))
+          rotate(180deg) scale(1.1);
+      }
+      70% {
+        transform: translateX(-50%) translateY(0) rotate(360deg) scale(0.95);
+      }
+      100% {
+        transform: translateX(-50%) translateY(0) rotate(360deg) scale(1);
+      }
+    }
+
+    .wave {
+      transform-origin: top left;
+      animation: waveHand 1.4s infinite ease-in-out;
+    }
+
+    @keyframes waveHand {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(-25deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Falling clovers */
+    .clover {
+      position: absolute;
+      font-size: 26px;
+      animation: floatDown 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatDown {
+      0% { transform: translateY(-10vh) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(110vh) scale(1.2); opacity: 0; }
+    }
+
+    /* 💥 Clover explosion */
+    .burst {
+      position: absolute;
+      font-size: 28px;
+      pointer-events: none;
+      animation: burst 1s ease-out forwards;
+    }
+
+    @keyframes burst {
+      from {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translate(var(--x), var(--y)) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>🐸 Hi, I'm Cy!</h1>
+    <p>Will You be my Valentine ? 💖</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💕</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <!-- Keroppi -->
+  <svg class="keroppi" viewBox="0 0 200 220">
+    <circle cx="100" cy="130" r="60" fill="#3cb371" />
+    <circle cx="60" cy="70" r="30" fill="#3cb371" />
+    <circle cx="140" cy="70" r="30" fill="#3cb371" />
+    <circle cx="60" cy="70" r="15" fill="white" />
+    <circle cx="140" cy="70" r="15" fill="white" />
+    <circle cx="60" cy="70" r="7" fill="black" />
+    <circle cx="140" cy="70" r="7" fill="black" />
+    <ellipse cx="100" cy="135" rx="25" ry="15" fill="white" />
+    <circle cx="90" cy="135" r="4" fill="black" />
+    <circle cx="110" cy="135" r="4" fill="black" />
+    <circle cx="70" cy="130" r="8" fill="#ff8fab" />
+    <circle cx="130" cy="130" r="8" fill="#ff8fab" />
+    <g class="wave">
+      <rect x="150" y="135" width="12" height="45" rx="6" fill="#3cb371" />
+    </g>
+    <g>
+      <circle cx="90" cy="170" r="12" fill="#2ecc71" />
+      <circle cx="110" cy="170" r="12" fill="#2ecc71" />
+      <circle cx="90" cy="190" r="12" fill="#2ecc71" />
+      <circle cx="110" cy="190" r="12" fill="#2ecc71" />
+      <rect x="98" y="200" width="4" height="12" rx="2" fill="#1e7f4f" />
+    </g>
+  </svg>
+
+  <script>
+    const message = document.getElementById('message');
+    const noBtn = document.getElementById('noBtn');
+    const keroppi = document.querySelector('.keroppi');
+
+    let jumpHeight = 70;
+
+    function cloverExplosion() {
+      const rect = keroppi.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+
+      for (let i = 0; i < 20; i++) {
+        const b = document.createElement('div');
+        b.className = 'burst';
+        b.innerText = '🍀';
+        b.style.left = x + 'px';
+        b.style.top = y + 'px';
+        b.style.setProperty('--x', `${Math.random()*200-100}px`);
+        b.style.setProperty('--y', `${Math.random()*200-100}px`);
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 1000);
+      }
+    }
+
+    function sayYes() {
+      message.style.display = 'block';
+      message.innerHTML =
+        "See You On February 14! I Love You My Palagi<br><strong>🍀💚🐸</strong>";
+
+      jumpHeight = Math.min(jumpHeight + 20, 180);
+      keroppi.style.setProperty('--jump-height', jumpHeight + 'px');
+
+      keroppi.classList.remove('excited', 'jump', 'flip');
+      void keroppi.offsetWidth;
+
+      if (jumpHeight >= 140) {
+        keroppi.classList.add('flip');
+        cloverExplosion(); // 💥 BOOM
+      } else {
+        keroppi.classList.add('jump');
+      }
+
+      setTimeout(() => {
+        keroppi.classList.remove('jump', 'flip');
+        keroppi.classList.add('excited');
+      }, 900);
+
+      spawnClovers(30);
+    }
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function spawnClovers(count) {
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.className = 'clover';
+        c.innerText = '🍀💚🐸';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.animationDuration = 4 + Math.random() * 3 + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 7000);
+      }
+    }
+  </script>
+
+</body>
+</html>
